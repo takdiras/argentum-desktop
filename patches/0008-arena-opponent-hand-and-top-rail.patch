@@ -1,8 +1,8 @@
 diff --git a/web-client/src/components/game/GameBoard.tsx b/web-client/src/components/game/GameBoard.tsx
-index f2adb20..d0e3358 100644
+index bafc0ec..3e71006 100644
 --- a/web-client/src/components/game/GameBoard.tsx
 +++ b/web-client/src/components/game/GameBoard.tsx
-@@ -38,6 +38,8 @@ import { useBoardGroups } from './board/useBoardGroups'
+@@ -40,6 +40,8 @@ import { useBoardGroups } from './board/useBoardGroups'
  import { usePooledBattlefieldLayout } from './board/usePooledBattlefieldLayout'
  import { useArenaLayout } from '@/desktop/arena/arenaLayoutStore'
  import { ARENA_OPPONENT_ROW_WEIGHT, ARENA_PLAYER_ROW_WEIGHT } from '@/desktop/arena/arenaMetrics'
@@ -11,8 +11,8 @@ index f2adb20..d0e3358 100644
  import { CardPreview } from './card'
  import { EmotePicker } from '../tableTalk/EmotePicker'
  import { ChatButton } from '@/components/messages/ChatButton'
-@@ -272,8 +274,14 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
-   }, [isMulti, overviewFits, overviewDefaultKey])
+@@ -297,8 +299,14 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
+   }, [spectatorMode])
  
    // Grid row 1: keeps the battlefield clear of the fixed/absolute opponent hand.
 -  const oppHandReservation =
@@ -28,7 +28,7 @@ index f2adb20..d0e3358 100644
    // Grid row 5: keeps the battlefield clear of the fixed player hand.
    const playerHandReservation =
      (spectatorMode ? responsive.smallCardHeight : responsive.cardHeight) + responsive.handBattlefieldGap
-@@ -302,8 +310,9 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
+@@ -327,8 +335,9 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
    // Arena layout: a fixed split that favours your own battlefield; the opponent's board is
    // packed into the smaller upper share instead of the two being sized to match.
    const arenaLayout = useArenaLayout()
@@ -40,7 +40,7 @@ index f2adb20..d0e3358 100644
  
    // Confirm mana selection: if pipeline is active, advance it; otherwise build
    // modified LegalActionInfo with Explicit payment and route through executeAction
-@@ -1050,7 +1059,7 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
+@@ -1075,7 +1084,7 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
                // column, and every cell's top (name plates, zone piles) clear of the
                // Fullscreen/Concede button row (single view centers one full-width
                // board below the hand reservation, so no clash there).
@@ -49,7 +49,7 @@ index f2adb20..d0e3358 100644
                // The 48px clears the Fullscreen / Concede button row, which only occupies the two
                // top *corners*. A team table has just two enemy cells, and their plates sit at the
                // quarter marks with the shared-life banner between them — none of the three is in a
-@@ -1489,7 +1498,7 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
+@@ -1514,7 +1523,7 @@ export function GameBoard({ spectatorMode = false, topOffset = 0 }: GameBoardPro
              overflow: 'hidden',
              minHeight: 0,
              minWidth: 0,
@@ -58,7 +58,7 @@ index f2adb20..d0e3358 100644
              boxSizing: 'border-box',
            }}
          >
-@@ -2687,7 +2696,11 @@ function SelfBottomCell({
+@@ -2662,7 +2671,11 @@ function SelfBottomCell({
    spectatorMode: boolean
    hijackedSurfaceStyle?: React.CSSProperties
  }) {

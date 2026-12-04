@@ -82,7 +82,12 @@ export function installPrimaryActionHotkey(): void {
     if (e.defaultPrevented || !isPlainSpace(e)) return
     const target = e.target instanceof HTMLElement ? e.target : null
     if (target && isTypingContext(target.tagName, target.isContentEditable, target.getAttribute('role'))) return
-    if (document.querySelector(BLOCKING_SELECTOR)) return
+    if (document.querySelector(BLOCKING_SELECTOR)) {
+      // Upstream's GameBoard also has a Space-to-pass listener (registered later, so ours runs first). It
+      // doesn't know about the card action menu, so keep it from passing priority behind one.
+      e.stopImmediatePropagation()
+      return
+    }
 
     const button = findPrimaryAction()
     if (!button) return
